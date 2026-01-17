@@ -1,0 +1,61 @@
+<mxfile host="65bd71144e">
+    <diagram name="Seite-1" id="w_x7-RP3WtbuPSox3rdx">
+        <mxGraphModel dx="624" dy="538" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="X6KSUf7aNnDgHBOW8mAX-5" value="State Machine&lt;div&gt;&lt;i&gt;Aqib&lt;/i&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+                    <mxGeometry x="80" y="80" width="150" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="X6KSUf7aNnDgHBOW8mAX-7" value="Controller&lt;div&gt;&lt;i&gt;Aqib&lt;/i&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+                    <mxGeometry x="80" y="200" width="150" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="X6KSUf7aNnDgHBOW8mAX-8" value="Patch Planning&lt;div&gt;&lt;i&gt;Paul&lt;/i&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+                    <mxGeometry x="80" y="320" width="150" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="X6KSUf7aNnDgHBOW8mAX-11" value="&lt;div&gt;Trajectory Generation&lt;/div&gt;&lt;div&gt;&lt;i&gt;Paul&lt;/i&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+                    <mxGeometry x="280" y="320" width="150" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="X6KSUf7aNnDgHBOW8mAX-12" value="&lt;div&gt;Unity_State&lt;br&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+                    <mxGeometry x="280" y="440" width="150" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="X6KSUf7aNnDgHBOW8mAX-13" value="&lt;div&gt;W_to_Unity&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+                    <mxGeometry x="480" y="440" width="150" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="X6KSUf7aNnDgHBOW8mAX-15" value="" style="group" parent="1" connectable="0" vertex="1">
+                    <mxGeometry x="480" y="90" width="280" height="140" as="geometry"/>
+                </mxCell>
+                <mxCell id="X6KSUf7aNnDgHBOW8mAX-6" value="Perception Pipeline" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;" parent="X6KSUf7aNnDgHBOW8mAX-15" vertex="1">
+                    <mxGeometry y="40" width="280" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="X6KSUf7aNnDgHBOW8mAX-10" value="&lt;div&gt;RGB Stereo&lt;/div&gt;&lt;div&gt;Camera&lt;/div&gt;&lt;div&gt;&lt;i&gt;Chris&lt;/i&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;" parent="X6KSUf7aNnDgHBOW8mAX-15" vertex="1">
+                    <mxGeometry x="150" y="70" width="120" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="X6KSUf7aNnDgHBOW8mAX-20" value="Semantic&lt;div&gt;Camera&lt;/div&gt;&lt;div&gt;&lt;i&gt;Akash&lt;/i&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;" parent="X6KSUf7aNnDgHBOW8mAX-15" vertex="1">
+                    <mxGeometry x="14" y="70" width="120" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="X6KSUf7aNnDgHBOW8mAX-21" value="" style="group" parent="1" connectable="0" vertex="1">
+                    <mxGeometry x="480" y="260" width="280" height="140" as="geometry"/>
+                </mxCell>
+                <mxCell id="X6KSUf7aNnDgHBOW8mAX-22" value="Mapping" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;" parent="X6KSUf7aNnDgHBOW8mAX-21" vertex="1">
+                    <mxGeometry y="40" width="280" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="X6KSUf7aNnDgHBOW8mAX-23" value="&lt;div&gt;Occupancy &amp;amp; Voxel&lt;/div&gt;&lt;div&gt;Octomap&lt;/div&gt;&lt;div&gt;&lt;i&gt;Marko&lt;/i&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;" parent="X6KSUf7aNnDgHBOW8mAX-21" vertex="1">
+                    <mxGeometry x="150" y="70" width="120" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="X6KSUf7aNnDgHBOW8mAX-24" value="&lt;div&gt;Point Cloud&lt;/div&gt;&lt;div&gt;depth_image_proc&lt;/div&gt;&lt;div&gt;&lt;i&gt;Chris&lt;/i&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;" parent="X6KSUf7aNnDgHBOW8mAX-21" vertex="1">
+                    <mxGeometry x="14" y="70" width="120" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="2" value="" style="endArrow=classic;html=1;exitX=0.648;exitY=0.992;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" parent="1" source="X6KSUf7aNnDgHBOW8mAX-23">
+                    <mxGeometry width="50" height="50" relative="1" as="geometry">
+                        <mxPoint x="530" y="380" as="sourcePoint"/>
+                        <mxPoint x="708" y="430" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="3" value="/octomap_binary" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+                    <mxGeometry x="660" y="428" width="110" height="30" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
