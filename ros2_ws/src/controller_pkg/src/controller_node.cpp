@@ -408,10 +408,14 @@ public:
     Eigen::Vector4d omega_sq = F2W.inverse() * wrench;
     
     // Compute signed rotor speeds
-    double w1 = signed_sqrt(omega_sq(0));
-    double w2 = signed_sqrt(omega_sq(1));
-    double w3 = signed_sqrt(omega_sq(2));
-    double w4 = signed_sqrt(omega_sq(3));
+   // double w1 = signed_sqrt(omega_sq(0));
+    //double w2 = signed_sqrt(omega_sq(1));
+    //double w3 = signed_sqrt(omega_sq(2));
+    //double w4 = signed_sqrt(omega_sq(3));
+    double w1 = 100;
+    double w2 = 100;
+    double w3 = 100;
+    double w4 = 100;
 
 
     //

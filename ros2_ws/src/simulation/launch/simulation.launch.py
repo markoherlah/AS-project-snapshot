@@ -102,6 +102,15 @@ def generate_launch_description():
         name="controller_node",
         output="screen",
     )
+    
+    planner_node = Node(
+        package="basic_waypoint_pkg",
+        executable="basic_waypoint_node",
+        name="planner_node",
+        output="screen",
+    )
+    
+    
 
     # Static TF publishers (ROS2 CLI style args; verify for your ROS2 distro)
     static_tf_nodes = [
@@ -158,6 +167,7 @@ def generate_launch_description():
             state_estimate_corruptor_disabled,
             w_to_unity,
             controller_node,
+            planner_node,
             *static_tf_nodes,
         ]
     )
