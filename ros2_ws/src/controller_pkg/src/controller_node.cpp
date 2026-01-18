@@ -3,11 +3,14 @@
 #include <string>
 #include <chrono>
 #include <rclcpp/rclcpp.hpp>
-
 #include <mav_msgs/msg/actuators.hpp>
 #include <nav_msgs/msg/odometry.hpp>
 #include <trajectory_msgs/msg/multi_dof_joint_trajectory_point.hpp>
-
+#include <mav_planning_msgs/msg/polynomial_trajectory4_d.hpp>
+#include <mav_trajectory_generation/trajectory.h>
+#include <mav_trajectory_generation_ros/ros_conversions.h>
+#include <mav_msgs/eigen_mav_msgs.h>
+#include "basic_waypoint_pkg/planner.hpp"
 #include <Eigen/Dense>
 #include <tf2/utils.h>
 #include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
@@ -53,7 +56,7 @@ class ControllerNode : public rclcpp::Node {
   // ~~~~ begin solution
   //
   // rclcpp::Subscription<trajectory_msgs::msg::MultiDOFJointTrajectoryPoint>::SharedPtr desired_state_sub_; // Old node from the assignemnt 2 still usable?
-  rclcpp::Subscription<trajectory_msgs::msg::PolynomialTrajectory4D>::SharedPtr desired_state_sub_;
+  rclcpp::Subscription<mav_planning_msgs::msg::PolynomialTrajectory4D>::SharedPtr traj_sub_;
   rclcpp::Subscription<nav_msgs::msg::Odometry>::SharedPtr current_state_sub_;
   rclcpp::Publisher<mav_msgs::msg::Actuators>::SharedPtr motor_pub_;
   rclcpp::TimerBase::SharedPtr control_loop_timer_;
@@ -129,8 +132,8 @@ public:
     //  "desired_state", 10, 
     //  std::bind(&ControllerNode::onDesiredState, this, std::placeholders::_1)); // old initialization of node
 
-      desired_state_sub_ = this->create_subscription<trajectory_msgs::msg::PolynomialTrajectory4D>(
-      "desired_state", 10, 
+      traj_sub_ = this->create_subscription<mav_planning_msgs::msg::PolynomialTrajectory4D>(
+      "trajectory", 10, 
       std::bind(&ControllerNode::onDesiredState, this, std::placeholders::_1));
     
     current_state_sub_ = this->create_subscription<nav_msgs::msg::Odometry>(
@@ -175,7 +178,7 @@ public:
     RCLCPP_INFO(this->get_logger(), "controller_node ready (hz=%.1f)", hz);
   }
 
-  void onDesiredState(const trajectory_msgs::msg::PolynomialTrajectory4D::SharedPtr des_state_msg){
+  void onDesiredState(const mav_planning_msgs::msg::PolynomialTrajectory4D::SharedPtr des_state_msg){
       // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
       //  PART 3 | Objective: fill in xd, vd, ad, yawd
       // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
