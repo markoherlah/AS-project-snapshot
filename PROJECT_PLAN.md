@@ -27,7 +27,7 @@ The SubTerrain Challenge is an autonomous UAV (Unmanned Aerial Vehicle) explorat
 ### 1.2 Core Requirements
 
 **Technical Stack:**
-- **OS:** Ubuntu 20.04+ (ROS2 Humble/Iron)
+- **OS:** Ubuntu 20.04+ (ROS2 Jazzy)
 - **Language:** C++ (controller, perception, planning)
 - **Simulation:** Unity-based cave environment
 - **Communication:** ROS2 topics/services, TCP for sim bridge
