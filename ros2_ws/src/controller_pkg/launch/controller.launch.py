@@ -23,7 +23,10 @@ def generate_launch_description():
         name='controller_node',
         output='screen',
         parameters=[LaunchConfiguration('config_file')],
-        # emulate "clear_params='true'" by forcing parameter override behavior
+        # This is where you swap the topic names
+        remappings=[
+            ('/current_state', '/current_state_est')
+        ],
         emulate_tty=True
     )
 

@@ -97,10 +97,16 @@ def generate_launch_description():
     )
 
     controller_node = Node(
-        package="controller_pkg",
-        executable="controller_node",
-        name="controller_node",
-        output="screen",
+        package='controller_pkg',
+        executable='controller_node',
+        name='controller_node',
+        output='screen',
+        #parameters=[LaunchConfiguration('config_file')],
+        # This is where you swap the topic names
+        remappings=[
+            ('/current_state', '/current_state_est')
+        ],
+        #emulate_tty=True
     )
     
     planner_node = Node(
