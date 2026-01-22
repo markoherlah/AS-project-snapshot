@@ -1,3 +1,4 @@
+
 /*
  * Simple example that shows a trajectory planner using
  * mav_trajectory_generation in ROS2.
@@ -29,8 +30,8 @@
    init_rate.sleep();
  
    // Define goal point
-   Eigen::Vector3d goal_position, goal_velocity, goal_acceleration;
-   goal_position << 0.0, 0.0, 0.0;
+   Eigen::Vector3d goal_position, goal_velocity;
+   goal_position << -30, 10, 15;
    goal_velocity << 0.0, 0.0, 0.0;
  
    // Process some callbacks so that the odom callback can run

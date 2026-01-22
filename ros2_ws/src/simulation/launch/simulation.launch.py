@@ -96,25 +96,30 @@ def generate_launch_description():
         output="screen",
     )
 
-    controller_node = Node(
-        package='controller_pkg',
-        executable='controller_node',
-        name='controller_node',
-        output='screen',
-        #parameters=[LaunchConfiguration('config_file')],
-        # This is where you swap the topic names
-        remappings=[
-            ('/current_state', '/current_state_est')
-        ],
-        #emulate_tty=True
-    )
+    # controller_node = Node(
+    #     package='controller_pkg',
+    #     executable='controller_node',
+    #     name='controller_node',
+    #     output='screen',
+    #     parameters=[
+    #         PathJoinSubstitution([
+    #             FindPackageShare('controller_pkg'),
+    #             'config',
+    #             'controller_params.yaml'
+    #         ])
+    #     ],
+    #     remappings=[
+    #         ('/current_state', '/current_state_est')
+    #     ],
+    #     emulate_tty=True
+    # )
     
-    planner_node = Node(
-        package="basic_waypoint_pkg",
-        executable="basic_waypoint_node",
-        name="planner_node",
-        output="screen",
-    )
+    # planner_node = Node(
+    #     package="basic_waypoint_pkg",
+    #     executable="basic_waypoint_node",
+    #     name="planner_node",
+    #     output="screen",
+    # )
     
     
 
@@ -172,8 +177,8 @@ def generate_launch_description():
             state_estimate_corruptor,
             state_estimate_corruptor_disabled,
             w_to_unity,
-            controller_node,
-            planner_node,
+            #controller_node,
+            #planner_node,
             *static_tf_nodes,
         ]
     )

@@ -25,7 +25,7 @@ class BasicPlanner
 public:
   explicit BasicPlanner(const rclcpp::Node::SharedPtr & node);
 
-  void uavOdomCallback(const nav_msgs::msg::Odometry::SharedPtr odom);
+  void uavOdomCallback(const nav_msgs::msg::Odometry::SharedPtr current_state_est);
 
   void setMaxSpeed(double max_v);
 

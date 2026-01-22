@@ -1,3 +1,4 @@
+
 #include "basic_waypoint_pkg/planner.hpp"
 
 #include <utility>
@@ -7,10 +8,10 @@ BasicPlanner::BasicPlanner(const rclcpp::Node::SharedPtr & node)
   current_pose_(Eigen::Affine3d::Identity()),
   current_velocity_(Eigen::Vector3d::Zero()),
   current_angular_velocity_(Eigen::Vector3d::Zero()),
-  max_v_(2.5),
-  max_a_(0.5),
-  max_ang_v_(0.25),
-  max_ang_a_(0.25)
+  max_v_(0.2),
+  max_a_(0.2),
+  max_ang_v_(0.0),
+  max_ang_a_(0.0)
 {
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   //  To Do: Load Trajectory Parameters from parameter file (ROS2)
@@ -19,19 +20,11 @@ BasicPlanner::BasicPlanner(const rclcpp::Node::SharedPtr & node)
   //
   // ~~~~ begin solution
   //
- // Load parameters
-  node_->declare_parameter<double>("max_v",2.5);
-  node_->declare_parameter<double>("max_a", 0.5);
-  node_->declare_parameter<double>("max_ang_v", 0.25);
-  node_->declare_parameter<double>("max_ang_a", 0.25);
-  
-  node_->get_parameter("max_v", max_v_);
-  node_->get_parameter("max_a", max_a_);
-  node_->get_parameter("max_ang_v", max_ang_v_);
-  node_->get_parameter("max_ang_a", max_ang_a_);
-   // Load waypoints from parameters (we'll parse them in planTrajectory)
-  // For now, just declare the parameter
-  node_->declare_parameter<std::vector<std::string>>("waypoints", std::vector<std::string>());
+  node_->declare_parameter<double>("max_v", 5);
+  node_->declare_parameter<double>("max_a", 2);
+  max_v_ = node_->get_parameter("max_v").as_double();
+  max_a_ = node_->get_parameter("max_a").as_double();
+
   //
   // ~~~~ end solution
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -48,18 +41,18 @@ BasicPlanner::BasicPlanner(const rclcpp::Node::SharedPtr & node)
   // Subscriber for Odometry
   sub_odom_ =
     node_->create_subscription<nav_msgs::msg::Odometry>(
-      "odom", 10,
+      "current_state_est", 10,
       std::bind(&BasicPlanner::uavOdomCallback, this, std::placeholders::_1));
 }
 
 // Callback to get current Pose of UAV
-void BasicPlanner::uavOdomCallback(const nav_msgs::msg::Odometry::SharedPtr odom)
+void BasicPlanner::uavOdomCallback(const nav_msgs::msg::Odometry::SharedPtr current_state_est)
 {
   // store current position in our planner
-  tf2::fromMsg(odom->pose.pose, current_pose_);
+  tf2::fromMsg(current_state_est->pose.pose, current_pose_);
 
   // store current velocity
-  tf2::fromMsg(odom->twist.twist.linear, current_velocity_);
+  tf2::fromMsg(current_state_est->twist.twist.linear, current_velocity_);
 }
 
 // Method to set maximum speed.
@@ -75,6 +68,12 @@ bool BasicPlanner::planTrajectory(
   const Eigen::VectorXd & goal_vel,
   mav_trajectory_generation::Trajectory * trajectory)
 {
+  // Log current pose
+  Eigen::Vector3d curr_pos = current_pose_.translation();
+  RCLCPP_INFO(node_->get_logger(), 
+    "Current pose: [%.2f, %.2f, %.2f]", 
+    curr_pos(0), curr_pos(1), curr_pos(2));
+
   // 3 Dimensional trajectory => through Cartesian space, no orientation
   const int dimension = 3;
 
@@ -88,7 +87,7 @@ bool BasicPlanner::planTrajectory(
   // we have 2 vertices:
   // Start = current position
   // End   = desired position and velocity
-  mav_trajectory_generation::Vertex start(dimension), end(dimension),  middle(dimension);
+  mav_trajectory_generation::Vertex start(dimension), end(dimension), middle(dimension);
 
   /******* Configure start point *******/
   // set start point constraints to current position and set all derivatives to zero
@@ -99,7 +98,12 @@ bool BasicPlanner::planTrajectory(
   // set start point's velocity to be constrained to current velocity
   start.addConstraint(
     mav_trajectory_generation::derivative_order::VELOCITY,
-    current_velocity_);
+    Eigen::Vector3d::Zero());
+
+  // Also constrain starting acceleration to zero
+  start.addConstraint(
+    mav_trajectory_generation::derivative_order::ACCELERATION,
+    Eigen::Vector3d::Zero());
 
   // add waypoint to list
   vertices.push_back(start);
@@ -114,106 +118,21 @@ bool BasicPlanner::planTrajectory(
   // - dynamically set constraints for each (and only where needed)
   // - push waypoints to vertices
   //
-
-// Define parkour waypoints
-  std::vector<Eigen::Vector3d> waypoints = {
-      //Ring 0
-      Eigen::Vector3d(10.0, 0.0, 3.0),
-      //Ring 1
-      Eigen::Vector3d(15.0, 2.5, 3.0),
-      Eigen::Vector3d(20.0, 5.0, 3.0), 
-      Eigen::Vector3d(25.0, 5.0, 3.0), 
-      
-      //Ring 2
-      Eigen::Vector3d(30.0, 10.0, 3.0), 
-      Eigen::Vector3d(35.0, 15.0, 6.0),
-      Eigen::Vector3d(35.0, 20.0, 9.0),
-      Eigen::Vector3d(35.0, 25.0, 13.0),
-
-      //Ring 3
-      Eigen::Vector3d(35.0, 30.0, 8.0), 
-      Eigen::Vector3d(35.0, 35.0, 6.0),   
-
-      //Ring 4
-      Eigen::Vector3d(30.0, 39.0, 9.0),
-      Eigen::Vector3d(25.0, 39.0, 11.0),  
-
-      //Tunnel Entrance
-      Eigen::Vector3d(20.0, 39.0, 11.0),
-      Eigen::Vector3d(16.0, 39.0, 11.0),     
-
-      //Tunnel End
-      Eigen::Vector3d(10.0, 39.0, 11.0),
-      Eigen::Vector3d(5.0, 39.0, 11.0),
-
-      //Starting Point
-      Eigen::Vector3d(3.0, 30.0, 3.0),
-      Eigen::Vector3d(3.0, 20.0, 3.0),
-      Eigen::Vector3d(3.0, 10.0, 3.0),
-      Eigen::Vector3d(3.0, 3.0, 3.0)
-    //  Eigen::Vector3d(15, 25.0, 6.0),
-     // Eigen::Vector3d(15, 15.0, 3.0),
-     // Eigen::Vector3d(10.0, 5.0, 3.0),
-     // Eigen::Vector3d(10.0, 0.0, 3.0)     
-  
-  };
-
-// Middle of tunnel for stop
-Eigen::Vector3d tunnel_mid = Eigen::Vector3d(14.0, 39.0, 11.0);
-
-// First loop through parkour
-for (size_t i = 0; i < waypoints.size(); ++i) {
-    mav_trajectory_generation::Vertex middle(dimension);
-    
-    // Set position constraint for waypoint
-    middle.addConstraint(mav_trajectory_generation::derivative_order::POSITION, 
-                         waypoints[i]);
-                         
-    
-    // For smoother flight, you might want to leave velocity/acceleration unconstrained
-    // between waypoints to allow optimization
-    
-    vertices.push_back(middle);
-}
-
- /******* Configure end point *******/
-  // set end point constraints to desired position and set all derivatives to zero
-  
-
-
-// Second loop through parkour with stop in tunnel
-for (size_t i = 0; i < waypoints.size(); ++i) {
-    mav_trajectory_generation::Vertex middle(dimension);
-    
-    // Set position constraint
-    middle.addConstraint(mav_trajectory_generation::derivative_order::POSITION, 
-                         waypoints[i]);
-    
-    // Check if this is near the tunnel for stop constraint
-    // We'll add a special waypoint in the middle of the tunnel
-    if (i == 14) { 
-        // Add tunnel midpoint with zero velocity and acceleration
-        mav_trajectory_generation::Vertex tunnel_stop(dimension);
-        tunnel_stop.addConstraint(mav_trajectory_generation::derivative_order::POSITION, 
-                                  tunnel_mid);
-        tunnel_stop.addConstraint(mav_trajectory_generation::derivative_order::VELOCITY, 
-                                  Eigen::Vector3d::Zero());
-        tunnel_stop.addConstraint(mav_trajectory_generation::derivative_order::ACCELERATION, 
-                                  Eigen::Vector3d::Zero());
-        vertices.push_back(tunnel_stop);
-
-    }
-    
-    vertices.push_back(middle);
-}
-
-    
-
-
-
+  // ~~~~ begin solution
   //
-  //     **** FILL IN HERE (waypoints from parameters, ROS2) ***
-  //
+  // Helper to add a waypoint constraining only position.
+  auto add_waypoint =
+    [&](const Eigen::Vector3d & position) {
+      mav_trajectory_generation::Vertex middle(dimension);
+      middle.addConstraint(mav_trajectory_generation::derivative_order::POSITION, position);
+      vertices.push_back(middle);
+    };
+
+  // Add a waypoint in the middle
+  Eigen::Vector3d start_pos = current_pose_.translation();
+  Eigen::Vector3d middle_pos = (start_pos + goal_pos) * 0.5;
+  add_waypoint(middle_pos);
+
   // ~~~~ end solution
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -227,6 +146,11 @@ for (size_t i = 0; i < waypoints.size(); ++i) {
   end.addConstraint(
     mav_trajectory_generation::derivative_order::VELOCITY,
     goal_vel);
+
+  // Also constrain ending acceleration to zero
+  end.addConstraint(
+    mav_trajectory_generation::derivative_order::ACCELERATION,
+    Eigen::Vector3d::Zero());
 
   // add waypoint to list
   vertices.push_back(end);
@@ -251,6 +175,10 @@ for (size_t i = 0; i < waypoints.size(); ++i) {
     mav_trajectory_generation::derivative_order::VELOCITY, max_v_);
   opt.addMaximumMagnitudeConstraint(
     mav_trajectory_generation::derivative_order::ACCELERATION, max_a_);
+  //opt.addMaximumMagnitudeConstraint(
+  //  mav_trajectory_generation::derivative_order::ANGULAR_VELOCITY, max_ang_v_);
+  //opt.addMaximumMagnitudeConstraint(
+   // mav_trajectory_generation::derivative_order::ANGULAR_ACCELERATION, max_ang_a_);
 
   // solve trajectory
   opt.optimize();

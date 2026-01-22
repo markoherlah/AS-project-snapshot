@@ -1,61 +1,6 @@
 planner:
   ros__parameters:
-    max_v: 2.5
+    max_v: 2.0
     max_a: 0.5
-    max_ang_v: 0.25
-    max_ang_a: 0.25
-    
-    waypoints:
-    #Ring 0
-      - position: [10.0, 0.0, 3.0]
-        velocity: [0.0, 0.0, 0.0]
-    #Ring 1
-      - position: [15.0, 2.5, 3.0]
-        velocity: [0.0, 0.0, 0.0]
-      - position: [20.0, 2.5, 3.0]
-        velocity: [0.0, 0.0, 0.0]
-      - position: [25.0, 5.0, 3.0]
-        velocity: [0.0, 0.0, 0.0]
-    #Ring 2
-      - position: [30.0, 10.0, 3.0]        
-        velocity: [0.0, 0.0, 0.0]
-      - position: [35.0, 15.0, 6.0]
-        velocity: [0.0, 0.0, 0.0]
-      - position: [35.0, 20.0, 9.0]
-        velocity: [0.0, 0.0, 0.0] 
-      - position: [35.0, 25.0, 13.0]
-        velocity: [0.0, 0.0, 0.0]
-     #Ring 3
-      - position: [35.0, 30.0, 8.0]
-        velocity: [0.0, 0.0, 0.0]
-      - position: [35.0, 35.0, 6.0]
-        velocity: [0.0, 0.0, 0.0]
-     #Ring 4
-      - position: [30.0, 39.0, 9.0]
-        velocity: [0.0, 0.0, 0.0]
-      - position: [25.0, 39.0, 11.0]
-        velocity: [0.0, 0.0, 0.0]
-     #Tunnel Entrance
-      - position: [20.0, 39.0, 11.0]
-        velocity: [0.0, 0.0, 0.0]
-      - position: [16.0, 39.0, 11.0]
-        velocity: [0.0, 0.0, 0.0]
-     #Tunnel End
-      - position: [10.0, 39.0, 11.0]
-        velocity: [0.0, 0.0, 0.0]
-      - position: [5.0, 39.0, 11.0]
-        velocity: [0.0, 0.0, 0.0]
-     #Starting Point
-      - position: [3.0, 30.0, 3.0]
-        velocity: [0.0, 0.0, 0.0]
-      - position: [3.0, 20.0, 3.0]
-        velocity: [0.0, 0.0, 0.0]
-      - position: [3.0, 10.0, 3.0]
-        velocity: [0.0, 0.0, 0.0]
-      - position: [3.0, 3.0, 3.0]
-        velocity: [0.0, 0.0, 0.0]
 
-    tunnel_stop:
-      position: [14.0, 39.0, 11.0]
-      velocity: [0.0, 0.0, 0.0]
-      acceleration: [0.0, 0.0, 0.0]
+    

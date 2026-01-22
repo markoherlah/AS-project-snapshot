@@ -1,5 +1,5 @@
-# todo: add controller parameters here
-
-params: {
-                     ...
-}
+controller_node:
+  ros__parameters:
+    kx: 7.0
+    kr: 12.0
+    komega: 1.0

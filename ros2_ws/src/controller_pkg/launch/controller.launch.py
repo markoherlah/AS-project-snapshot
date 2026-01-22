@@ -1,14 +1,16 @@
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
-from launch.substitutions import LaunchConfiguration
+from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
-from ament_index_python.packages import get_package_share_directory
-import os
+from launch_ros.substitutions import FindPackageShare
 
 def generate_launch_description():
-    # Path to your YAML config file
-    pkg_share = get_package_share_directory('controller_pkg')
-    default_config = os.path.join(pkg_share, 'config', 'controller_params.yaml')
+    # Path to your YAML config file using FindPackageShare
+    default_config = PathJoinSubstitution([
+        FindPackageShare('controller_pkg'),
+        'config',
+        'controller_params.yaml'
+    ])
 
     # Optionally allow user to override config path
     config_arg = DeclareLaunchArgument(
@@ -23,11 +25,9 @@ def generate_launch_description():
         name='controller_node',
         output='screen',
         parameters=[LaunchConfiguration('config_file')],
-        # This is where you swap the topic names
-        remappings=[
-            ('/current_state', '/current_state_est')
-        ],
-        emulate_tty=True
+        # emulate "clear_params='true'" by forcing parameter override behavior
+        emulate_tty=True,
+        remappings=[('/current_state', '/current_state_est')]
     )
 
     return LaunchDescription([

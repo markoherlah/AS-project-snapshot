@@ -115,6 +115,12 @@ install(TARGETS
   RUNTIME DESTINATION lib/${PROJECT_NAME}
 )
 
+# --- Install Unity Simulation binaries ---
+# install(PROGRAMS
+# Simulation.x86_64
+# UnityPlayer.so
+# DESTINATION lib/${PROJECT_NAME})
+
 # Install all launch files
 install(DIRECTORY launch
   DESTINATION share/${PROJECT_NAME}

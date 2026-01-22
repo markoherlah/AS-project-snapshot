@@ -4,6 +4,8 @@ from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 from launch.substitutions import PathJoinSubstitution
 from launch_ros.substitutions import FindPackageShare
+from ament_index_python.packages import get_package_share_directory
+import os
 
 
 def generate_launch_description():
@@ -42,8 +44,25 @@ def generate_launch_description():
         ],
     )
 
+
+    # controller_node = Node(
+    #     package='controller_pkg',
+    #     executable='controller_node',
+    #     name='controller_node',
+    #     output='screen',
+    #     parameters=[PathJoinSubstitution([
+    #              FindPackageShare('controller_pkg'),
+    #              'config',
+    #              'controller_params.yaml'
+    #          ])],
+    #     # emulate "clear_params='true'" by forcing parameter override behavior
+    #     emulate_tty=True
+    # )
+
     return LaunchDescription([
         mav_name_arg,
         planner_node,
         sampler_node,
+        #controller_node
+
     ])
